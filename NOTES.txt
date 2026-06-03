@@ -1,0 +1,130 @@
+Real Estate Lead Profiling & Management Backend
+
+This project is a lightweight Node.js backend application designed to profile, analyze, and manage real estate leads.
+It processes incoming lead data, performs validation and normalization, identifies duplicate entries, generates lead profiling metrics,
+and exposes APIs for data analysis and lead retrieval.
+
+What Has Been Implemented
+
+app.ts
+
+The application entry point that:
+
+Configures and starts an Express server on port 8000
+Uses inversify-express-utils for dependency injection and controller management
+Initializes all required services and routes
+ 
+lead.controller.ts
+
+This controller exposes the following API endpoints:
+
+POST /analyze
+
+Accepts lead data in JSON format through the request body
+Automatically loads data from `sample_lead_data.json` when no request body is provided
+Processes, validates, and analyzes the lead data
+Returns:
+
+  Analysis results
+  Profiling metrics summary
+  Processing timestamp
+  Validation issue count
+
+GET /leadSummary
+
+Returns a summary of profiling metrics from the most recently analyzed dataset
+Provides a quick overview of lead statistics and trends
+
+GET /lead/:leadPhoneNumber
+
+Retrieves a detailed lead profile using the lead's phone number
+Returns all associated lead records and profiling information for that contact
+
+lead.service.ts
+
+This service contains the core business logic of the application.
+
+Data Validation & Normalization
+
+Each lead record is processed and standardized by:
+
+Validating email addresses
+Normalizing phone numbers
+Parsing and formatting budget values
+Standardizing location names
+Normalizing property types
+Cleaning preferred property type values
+
+Duplicate Detection
+Detects duplicate leads using the normalized phone number
+Flags duplicate records during processing
+
+Lead Profiling
+
+Creates consolidated lead profiles grouped by:
+
+All leads
+Rental leads
+Sale leads
+
+Metrics Generation
+
+The service calculates key business metrics such as:
+
+Total number of leads
+Unique leads based on phone number
+Duplicate record count
+Unique location count
+Average rental budget
+Average sale budget
+Monthly average inquiry rate
+
+Data Persistence
+
+Stores processed results in `analyzed_leads.json`
+Loads previously analyzed data when available
+Maintains analysis history between application restarts
+
+lead.validation.ts
+
+A collection of helper functions responsible for validating and cleaning incoming lead data.
+
+Supported validations include:
+
+Email format validation
+Phone number normalization (digits with `+` prefix)
+Budget parsing and rounding
+Location capitalization and formatting
+Property type normalization
+Age range validation
+
+
+Lead.ts
+
+Contains TypeScript interfaces and type definitions for:
+
+Raw lead data
+Cleaned lead records
+Validation issues
+Profiling metrics
+Lead profiles
+
+Key Features
+
+Strict Data Validation
+
+The system follows a strict validation process:
+
+Invalid records are rejected
+Validation issues are tracked and reported
+Only clean and usable data is included in the final analysis
+
+Duplicate Lead Detection
+
+Duplicate identification is performed using normalized phone numbers
+Helps maintain cleaner lead records and more accurate reporting
+
+Persistent Analysis Storage
+
+Processed lead data is saved to `analyzed_leads.json`
+Enables quick access to previously analyzed information without reprocessing
